@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Docker and Kubernetes local files
+*.log
+.env
+kubeconfig*
