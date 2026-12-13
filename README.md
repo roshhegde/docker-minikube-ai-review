@@ -4,6 +4,23 @@ A learning project: one FastAPI service, packaged as a Docker image, run on Mini
 
 See the plan: https://claude.ai/artifact/VTbpybHQ8N1UcdvDFbL8hJ
 
+## Run it
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest
+uvicorn app.main:app --port 8080
+```
+
+With Docker:
+
+```bash
+docker build -t docker-minikube-ai-review:local .
+docker run --rm -p 8080:8080 docker-minikube-ai-review:local
+curl localhost:8080/healthz
+```
+
 ## Branches
 
 | Branch | Purpose | Runs in |
@@ -19,8 +36,9 @@ Rules:
 
 ## Status
 
-- Phase 1: repository, branches and rules (this commit).
-- Next: containerize the FastAPI app.
+- Phase 1: repository, branches and rules. Done.
+- Phase 2: FastAPI app, tests and Dockerfile (this PR).
+- Next: run it on Minikube.
 
 ## Learning notes
 
