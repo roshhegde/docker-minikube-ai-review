@@ -1,0 +1,10 @@
+.git
+.github
+.gitignore
+docs
+tests
+__pycache__
+*.pyc
+.venv
+.pytest_cache
+*.md
