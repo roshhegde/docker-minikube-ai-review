@@ -24,7 +24,8 @@ Binary files a/logo.png and b/logo.png differ
 
 
 def test_filter_keeps_code_and_skips_lock_and_binary_files():
-    text, skipped = ar.filter_diff(SAMPLE_DIFF, max_bytes=100_000)
+    text, skipped, truncated = ar.filter_diff(SAMPLE_DIFF, max_bytes=100_000)
+    assert truncated is False
     assert "app/main.py" in text
     assert "poetry.lock" not in text
     assert "logo.png" not in text
@@ -32,8 +33,9 @@ def test_filter_keeps_code_and_skips_lock_and_binary_files():
 
 
 def test_filter_truncates_large_diffs():
-    text, _ = ar.filter_diff(SAMPLE_DIFF, max_bytes=120)
-    assert "[diff truncated to the first 120 bytes]" in text
+    text, _, truncated = ar.filter_diff(SAMPLE_DIFF, max_bytes=120)
+    assert truncated is True
+    assert len(text.encode("utf-8")) <= 120
 
 
 def test_file_path_from_chunk():

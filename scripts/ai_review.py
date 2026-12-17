@@ -77,8 +77,8 @@ def is_reviewable(path: str) -> bool:
     return not path.endswith(EXCLUDED_SUFFIXES)
 
 
-def filter_diff(diff_text: str, max_bytes: int) -> tuple[str, list[str]]:
-    """Keep reviewable files, cap the size, and return (diff text, skipped paths)."""
+def filter_diff(diff_text: str, max_bytes: int) -> tuple[str, list[str], bool]:
+    """Keep reviewable files and cap the size. Returns (diff text, skipped paths, truncated)."""
     kept: list[str] = []
     skipped: list[str] = []
     for chunk in split_diff(diff_text):
@@ -89,10 +89,10 @@ def filter_diff(diff_text: str, max_bytes: int) -> tuple[str, list[str]]:
             skipped.append(path)
     text = "".join(kept)
     encoded = text.encode("utf-8")
-    if len(encoded) > max_bytes:
+    truncated = len(encoded) > max_bytes
+    if truncated:
         text = encoded[:max_bytes].decode("utf-8", errors="ignore")
-        text += f"\n[diff truncated to the first {max_bytes} bytes]\n"
-    return text, skipped
+    return text, skipped, truncated
 
 
 def get_diff(base_ref: str) -> str:
