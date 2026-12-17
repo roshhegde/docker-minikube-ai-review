@@ -39,8 +39,9 @@ Rules:
 - Phase 1: repository, branches and rules. Done.
 - Phase 2: FastAPI app, tests and Dockerfile. Done.
 - Phase 4: CI quality gates. Done.
-- Phase 6: AI PR reviewer with Ollama (this PR).
-- Next: run it on Minikube (phase 3).
+- Phase 3: Kubernetes manifests (`k8s/`) for dev and prod on Minikube. This PR. Steps are in [`docs/minikube.md`](docs/minikube.md).
+- Phase 6: AI PR reviewer with Ollama (merged).
+- Next: publish images to GHCR and deploy to dev on merge (phase 5).
 
 ## AI review
 
