@@ -15,7 +15,7 @@ import sys
 import urllib.request
 
 MARKER = "<!-- ai-review -->"
-DEFAULT_MODEL = "llama3.2:3b"
+DEFAULT_MODEL = "qwen2.5-coder:7b"
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
 DEFAULT_MAX_DIFF_BYTES = 30_000
 EXCLUDED_NAMES = {
