@@ -5,7 +5,7 @@ import os
 from fastapi import FastAPI
 
 APP_VERSION = os.getenv("APP_VERSION", "0.1.0")
-APP_ENV = os.getenv("APP_ENV", "local")
+APP_ENV = os.getenv("APP_ENV", "prod")
 
 app = FastAPI(title="docker-minikube-ai-review", version=APP_VERSION)
 
