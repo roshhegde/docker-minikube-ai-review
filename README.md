@@ -37,8 +37,14 @@ Rules:
 ## Status
 
 - Phase 1: repository, branches and rules. Done.
-- Phase 2: FastAPI app, tests and Dockerfile (this PR).
-- Next: run it on Minikube.
+- Phase 2: FastAPI app, tests and Dockerfile. Done.
+- Phase 4: CI quality gates. Done.
+- Phase 6: AI PR reviewer with Ollama (this PR).
+- Next: run it on Minikube (phase 3).
+
+## AI review
+
+Every PR gets one advisory comment from a local model (Ollama). It never blocks or approves. See `scripts/ai_review.py` and `.github/workflows/ai-review.yml`.
 
 ## Learning notes
 

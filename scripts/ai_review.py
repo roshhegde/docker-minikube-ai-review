@@ -213,14 +213,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    text, skipped = filter_diff(get_diff(args.base), args.max_bytes)
+    text, skipped, truncated = filter_diff(get_diff(args.base), args.max_bytes)
     if text.strip():
         review = call_ollama(
             args.ollama_url, args.model, build_prompt(text), SYSTEM_PROMPT
         )
     else:
         review = NO_CODE_MESSAGE
-    body = build_comment(review, args.model, skipped, "[diff truncated" in text)
+    body = build_comment(review, args.model, skipped, truncated)
 
     if args.dry_run:
         print(body)
