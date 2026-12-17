@@ -1,7 +1,7 @@
 # Phase 6: AI pull request reviewer
 
 ## What we built
-On every pull request, a GitHub Actions job reads the diff, asks a local model (Ollama, llama3.2:3b) to review it, and posts one advisory comment. The comment is updated on each push. The job never approves or merges anything.
+On every pull request, a GitHub Actions job reads the diff, asks a local model (Ollama, qwen2.5-coder:7b) to review it, and posts one advisory comment. The comment is updated on each push. The job never approves or merges anything.
 
 ## The concept in plain words
 - **Diff:** the lines a PR adds or removes. Reviewing the diff, not the whole repo, keeps the input small and the review focused.

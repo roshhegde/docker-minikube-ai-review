@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      REVIEW_MODEL: llama3.2:3b
+      REVIEW_MODEL: qwen2.5-coder:7b
     steps:
       - uses: actions/checkout@v4
         with:
