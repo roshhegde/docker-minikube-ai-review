@@ -1,0 +1,68 @@
+name: Eval reviewer models
+
+# Manual only: compares local models as PR reviewers on eval/cases/.
+# Run it from the Actions tab (Run workflow). Results appear in the job log
+# and as an artifact. Nothing here writes to the repo or posts comments.
+
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Space-separated Ollama models to compare"
+        required: true
+        default: "qwen2.5-coder:7b llama3.2:3b"
+      trials:
+        description: "Trials per case"
+        required: true
+        default: "3"
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    name: Eval ${{ inputs.models }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Cache Ollama models
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama
+          key: ollama-eval-${{ inputs.models }}
+
+      - name: Install and start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:11434/api/tags > /dev/null && break
+            sleep 2
+          done
+
+      - name: Pull models
+        run: |
+          for m in $MODELS; do ollama pull "$m"; done
+        env:
+          MODELS: ${{ inputs.models }}
+
+      - name: Run eval
+        run: |
+          python -m scripts.eval_reviewers --models $MODELS --trials "$TRIALS" | tee eval-results.jsonl
+        env:
+          MODELS: ${{ inputs.models }}
+          TRIALS: ${{ inputs.trials }}
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: |
+            eval-results.jsonl
+            /tmp/ollama.log
