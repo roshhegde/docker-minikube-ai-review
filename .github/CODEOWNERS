@@ -1,2 +1,12 @@
 # Every file needs review from the owner before it merges.
-*  @roshhegde
+*                    @roshhegde
+
+# Guardrails: the checks, the tests, CI and Claude Code settings.
+# Listed on their own so a change to them always asks for the owner,
+# even if the catch-all above changes later.
+/scripts/check.sh    @roshhegde
+/tests/              @roshhegde
+/.github/            @roshhegde
+/.claude/            @roshhegde
+/requirements-dev.txt @roshhegde
+/pytest.ini          @roshhegde

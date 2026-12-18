@@ -9,7 +9,7 @@ See the plan: https://claude.ai/artifact/VTbpybHQ8N1UcdvDFbL8hJ
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-pytest
+bash scripts/check.sh   # lint, format and tests: the same checks CI runs
 uvicorn app.main:app --port 8080
 ```
 
@@ -41,6 +41,7 @@ Rules:
 - Phase 4: CI quality gates. Done.
 - Phase 3: Kubernetes manifests (`k8s/`) for dev and prod on Minikube. This PR. Steps are in [`docs/minikube.md`](docs/minikube.md).
 - Phase 6: AI PR reviewer with Ollama (merged).
+- Claude Code guardrails: `CLAUDE.md`, `.claude/settings.json` (deny rules and a Stop hook) and `scripts/check.sh`, which CI runs too. See [`docs/learning/claude-code-guardrails.md`](docs/learning/claude-code-guardrails.md).
 - Next: publish images to GHCR and deploy to dev on merge (phase 5).
 
 ## AI review
