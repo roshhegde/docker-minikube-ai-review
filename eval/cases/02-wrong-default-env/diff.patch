@@ -1,0 +1,11 @@
+diff --git a/app/main.py b/app/main.py
+--- a/app/main.py
++++ b/app/main.py
+@@ -2,7 +2,7 @@
+ import os
+ 
+ from fastapi import FastAPI
+ 
+ APP_VERSION = os.getenv("APP_VERSION", "0.1.0")
+-APP_ENV = os.getenv("APP_ENV", "local")
++APP_ENV = os.getenv("APP_ENV", "prod")
