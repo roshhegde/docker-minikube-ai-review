@@ -1,0 +1,13 @@
+diff --git a/app/main.py b/app/main.py
+--- a/app/main.py
++++ b/app/main.py
+@@ -26,3 +26,8 @@ def version() -> dict:
+ @app.post("/echo")
+ def echo(payload: dict) -> dict:
+     """Return whatever JSON was sent. Handy for testing requests end to end."""
+     return {"received": payload}
++
++
++@app.post("/add")
++def add(payload: dict) -> dict:
++    return {"sum": payload["a"] + payload["b"]}

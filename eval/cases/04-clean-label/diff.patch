@@ -1,0 +1,11 @@
+diff --git a/k8s/base/deployment.yaml b/k8s/base/deployment.yaml
+--- a/k8s/base/deployment.yaml
++++ b/k8s/base/deployment.yaml
+@@ -4,6 +4,8 @@ metadata:
+   name: ai-review-app
+   labels:
+     app.kubernetes.io/name: ai-review-app
++    app.kubernetes.io/part-of: docker-minikube-ai-review
+ spec:
+   replicas: 1
+   revisionHistoryLimit: 5
