@@ -1,0 +1,11 @@
+diff --git a/k8s/base/service.yaml b/k8s/base/service.yaml
+--- a/k8s/base/service.yaml
++++ b/k8s/base/service.yaml
+@@ -8,5 +8,5 @@ spec:
+   selector:
+     app.kubernetes.io/name: ai-review-app
+   ports:
+     - name: http
+       port: 80
+-      targetPort: http
++      targetPort: 8081
