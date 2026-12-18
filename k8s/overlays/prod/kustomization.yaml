@@ -1,6 +1,11 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: prod
+# Pinned to an exact build from CI, not the moving develop tag.
+images:
+  - name: docker-minikube-ai-review
+    newName: ghcr.io/roshhegde/docker-minikube-ai-review
+    newTag: sha-3e5ff5d
 resources:
   - ../../base
 patches:
