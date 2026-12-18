@@ -41,7 +41,8 @@ Rules:
 - Phase 4: CI quality gates. Done.
 - Phase 3: Kubernetes manifests (`k8s/`) for dev and prod on Minikube. This PR. Steps are in [`docs/minikube.md`](docs/minikube.md).
 - Phase 6: AI PR reviewer with Ollama (merged).
-- Next: publish images to GHCR and deploy to dev on merge (phase 5).
+- Phase 5: CI publishes multi-arch images to GHCR on merge to develop. Dev follows `develop`, prod pins a `sha-` tag.
+- Lessons from phases 3 and 5: [`docs/learning/phase-3-5-what-broke.md`](docs/learning/phase-3-5-what-broke.md).
 
 ## AI review
 
