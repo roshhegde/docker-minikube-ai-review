@@ -16,7 +16,7 @@ WORKDIR /app
 # does not flag fixable OS packages that the image tag hasn't picked up yet.
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
-RUN groupadd --system app && useradd --system --gid app --no-create-home app
+RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app --no-create-home app
 
 COPY --from=deps /install /usr/local
 COPY app ./app
