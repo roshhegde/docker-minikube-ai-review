@@ -49,11 +49,16 @@ def load_cases(root: Path) -> list[tuple[str, str, dict]]:
 
 def run_model(model: str, url: str, cases, trials: int) -> dict:
     results: dict[str, list[bool]] = {}
-    for name, diff, expected in cases:
+    for index, (name, diff, expected) in enumerate(cases, start=1):
         outcomes = []
-        for _ in range(trials):
+        for trial in range(1, trials + 1):
+            print(
+                f"[{model}] case {index}/{len(cases)} {name} trial {trial}/{trials} ...",
+                flush=True,
+            )
             review = ar.call_ollama(url, model, ar.build_prompt(diff), ar.SYSTEM_PROMPT)
             outcomes.append(grade(expected, review))
+        print(f"[{model}] {name}: {outcomes}", flush=True)
         results[name] = outcomes
     return results
 
