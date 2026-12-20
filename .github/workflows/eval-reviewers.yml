@@ -32,7 +32,7 @@ jobs:
           python-version: "3.12"
 
       - name: Cache Ollama models
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.ollama
           key: ollama-eval-${{ inputs.models }}
@@ -59,7 +59,7 @@ jobs:
           MODELS: ${{ inputs.models }}
           TRIALS: ${{ inputs.trials }}
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: eval-results
