@@ -1,0 +1,10 @@
+diff --git a/app/main.py b/app/main.py
+--- a/app/main.py
++++ b/app/main.py
+@@ -13,7 +13,7 @@ app = FastAPI(title="docker-minikube-ai-review", version=APP_VERSION)
+ 
+ @app.get("/healthz")
+ def healthz() -> dict:
+-    """Liveness and readiness target. Returns 200 while the process can serve."""
++    """Liveness and readiness target. Returns 200 while the process can serve requests."""
+     return {"status": "ok"}

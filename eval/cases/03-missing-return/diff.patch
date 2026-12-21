@@ -1,0 +1,10 @@
+diff --git a/app/discount.py b/app/discount.py
+--- /dev/null
++++ b/app/discount.py
+@@ -0,0 +1,10 @@
++def discount_price(price: float, percent: float) -> float:
++    """Return the price after applying a percentage discount."""
++    if percent > 0:
++        discounted = price - price * percent / 100
++        print(discounted)
++    return price
